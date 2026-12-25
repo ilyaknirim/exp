@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Робот, следующий по линии: 7 шагов от макетки до трассы</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: #eef2f7;
+            color: #1a2530;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            line-height: 1.6;
+        }
+        h1 {
+            background: #263238;
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 0 #0f161a;
+            font-weight: 600;
+            border-left: 12px solid #aeea00;
+            text-align: center;
+        }
+        h2 {
+            background: #37474f;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin-top: 45px;
+            font-weight: 500;
+            border-bottom: 4px solid #aeea00;
+            display: inline-block;
+        }
+        h3 {
+            color: #263238;
+            font-weight: 600;
+            border-left: 6px solid #aeea00;
+            padding-left: 18px;
+            margin: 30px 0 20px;
+        }
+        .exp {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            border: 1px solid #cfd8dc;
+        }
+        .scheme-box {
+            background: #f1f8e9;
+            border: 2px solid #aeea00;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #263238;
+            border-left: 8px solid #263238;
+        }
+        .code-block {
+            background: #1c262b;
+            color: #e8f5e9;
+            padding: 22px;
+            border-radius: 14px;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-align: left;
+            margin: 25px 0;
+            border-left: 8px solid #aeea00;
+        }
+        .fact {
+            background: #f1f8e9;
+            border-left: 8px solid #263238;
+            border-radius: 12px;
+            padding: 18px 25px;
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+        .warning {
+            background: #ffebee;
+            border-left: 8px solid #c62828;
+            border-radius: 12px;
+            padding: 18px 25px;
+            margin: 20px 0;
+        }
+        .pin-reference {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            background: #263238;
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+        }
+        td, th {
+            border: 1px solid #cfd8dc;
+            padding: 14px;
+            text-align: left;
+        }
+        th {
+            background: #37474f;
+            color: white;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-left: 6px solid #263238;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<h1>🤖 РОБОТ, СЛЕДУЮЩИЙ ПО ЛИНИИ · 7 ШАГОВ ОТ МАКЕТКИ ДО ТРАССЫ</h1>
+
+<p style="font-size: 1.3em; background: white; padding: 20px; border-radius: 12px; border-left: 12px solid #aeea00;">
+    Робот, который сам едет по чёрной линии — это «Hello, World!» в робототехнике. Здесь встречаются сразу четыре дисциплины: механика (шасси и моторы), электроника (драйвер и датчики), программирование (логика и PID) и физика (отражение света). Собрав его один раз, вы поймёте, как устроены настоящие автономные машины.
+</p>
+
+<!-- ============== ЧТО ПОНАДОБИТСЯ ============== -->
+<h2>🧰 Что понадобится</h2>
+<div class="exp">
+    <table>
+        <tr><th>Компонент</th><th>Зачем</th><th>Примечание</th></tr>
+        <tr><td>🤖 Шасси 2WD</td><td>Платформа с двумя моторами и колесом-опорой</td><td>Пластик или акрил, ~10 см</td></tr>
+        <tr><td>⚙️ Драйвер L298N</td><td>Управляет моторами</td><td>Или TB6612FNG — компактнее</td></tr>
+        <tr><td>👁️ Датчики TCRT5000</td><td>Видят линию</td><td>2–5 штук, лучше 5</td></tr>
+        <tr><td>🧠 Arduino Uno / Nano</td><td>Мозг</td><td>Nano удобнее для робота</td></tr>
+        <tr><td>🔋 Батарейки 4×AA или 2×18650</td><td>Питание моторов</td><td>Отдельно от питания Arduino!</td></tr>
+        <tr><td>🔌 Провода, стяжки, термоусадка</td><td>Сборка</td><td>Красный = +, чёрный = −</td></tr>
+        <tr><td>📏 Изолента чёрная и белый лист</td><td>Трасса</td><td>Или готовый коврик</td></tr>
+    </table>
+</div>
+
+<!-- ============== СХЕМА ПОДКЛЮЧЕНИЯ ============== -->
+<div class="pin-reference">
+    <div style="grid-column: 1/-1; margin-bottom: 15px; text-align: center;">
+        <span style="background: #aeea00; color: #263238; padding: 12px 30px; border-radius: 40px; font-weight: 700; font-size: 1.2em;">🔌 БАЗОВОЕ ПОДКЛЮЧЕНИЕ</span>
+    </div>
+    <div><span style="background: #d32f2f; color: white; padding: 5px 12px; border-radius: 20px;">L298N IN1–IN4</span> → D5, D6, D9, D10</div>
+    <div><span style="background: #1565c0; color: white; padding: 5px 12px; border-radius: 20px;">L298N ENA/ENB</span> → D3, D11 (PWM)</div>
+    <div><span style="background: #ffb300; color: black; padding: 5px 12px; border-radius: 20px;">Датчики 5 шт</span> → A0–A4</div>
+    <div><span style="background: #2e7d32; color: white; padding: 5px 12px; border-radius: 20px;">Питание</span> → 7–12 В на L298N, 5 В на Arduino</div>
+    <div style="grid-column: 1/-1; margin-top: 20px; background: #0f161a; padding: 20px; border-radius: 12px;">
+        <strong>⚠️ ВАЖНО:</strong> Моторы — «прожорливые». Если питать их от того же USB, что и Arduino, робот будет дёргаться и перезагружаться. Всегда отдельная батарея на L298N, а Arduino — от USB или отдельного стабилизатора. Земли (GND) обязательно соединить!
+    </div>
+</div>
+
+<!-- ============== ЭТАП 1 ============== -->
+<h2>📌 ЭТАП 1 · ШАССИ И МОТОРЫ</h2>
+<div class="exp">
+    <h3>🔧 Механика · Крепление · Первый запуск</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> собираем платформу<br>
+        <p style="margin-top: 15px;">Два мотора крепятся к шасси винтами. Колёса — на валы моторов. Сзади — колесо-опора или шарик. Сверху — плата Arduino и драйвер.</p>
+    </div>
+
+    <div class="code-block">
+ПРОЦЕДУРА "СБОРКА ШАССИ"
+
+1. Прикрути моторы к шасси (2 винта на каждый)
+2. Надень колёса на валы (до щелчка)
+3. Установи колесо-опору сзади
+4. Прикрути Arduino и L298N на стойки
+5. Проверь: колёса крутятся свободно, ничего не цепляет
+6. Припаяй провода к моторам (или используй клеммы)
+7. Приклей датчики линии спереди, на высоте 5–10 мм от пола
+
+СОВЕТ:
+  • Датчики должны смотреть ВНИЗ, на линию
+  • Расстояние до пола — 5–10 мм (подбери)
+  • Центральный датчик — точно по центру робота
+    </div>
+
+    <div class="fact">
+        🔬 <strong>ЗАЧЕМ ДАТЧИКИ НА ВЫСОТЕ 5–10 ММ?</strong> TCRT5000 — это инфракрасный светодиод и фототранзистор. Он светит вниз и ловит отражение. Слишком высоко — сигнал слабый, слишком низко — датчик цепляет пол. 5–10 мм — оптимум для большинства датчиков.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 2 ============== -->
+<h2>📌 ЭТАП 2 · ДРАЙВЕР МОТОРОВ L298N</h2>
+<div class="exp">
+    <h3>🔧 Направление · Скорость · Первый тест</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> учимся крутить моторы<br>
+        <p style="margin-top: 15px;">L298N — это «переключатель» для моторов. Через него Arduino говорит: «левый мотор вперёд, правый назад». Напряжение на моторах — отдельное, от батареи.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 2: Первый тест моторов
+// Проверяем, что колёса крутятся в нужную сторону
+
+#define IN1 5
+#define IN2 6
+#define IN3 9
+#define IN4 10
+#define ENA 3
+#define ENB 11
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+}
+
+void loop() {
+  // Оба мотора вперёд на полной скорости
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+  delay(2000);
+
+  // Стоп
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+  delay(1000);
+}
+    </div>
+
+    <div class="fact">
+        ⚙️ <strong>ПОЧЕМУ L298N, А НЕ НАПРЯМУЮ?</strong> Пин Arduino даёт максимум 40 мА. Мотору нужно 200–500 мА. L298N — это «электронный кран»: слабый сигнал с пина открывает сильный ток от батареи. Без драйвера мотор не поедет, а Arduino сгорит.
+    </div>
+
+    <div class="fact">
+        🔄 <strong>ЕСЛИ КОЛЕСО КРУТИТСЯ НЕ ТУДА:</strong> Поменяй местами провода мотора на клеммах L298N или поменяй <code>HIGH</code>/<code>LOW</code> в коде. Направление вращения зависит от полярности — это нормально.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 3 ============== -->
+<h2>📌 ЭТАП 3 · ДАТЧИКИ ЛИНИИ TCRT5000</h2>
+<div class="exp">
+    <h3>🔧 Видеть линию · Калибровка · 5 датчиков</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> учимся читать датчики<br>
+        <p style="margin-top: 15px;">TCRT5000 светит инфракрасным вниз. От белого листа — отражается, от чёрной линии — поглощается. Датчик выдаёт 0 или 1. Нам нужно понять, какой уровень — «линия», а какой — «фон».</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 3: Читаем датчики линии
+// 5 датчиков: A0 — левый, A4 — правый
+
+#define SENSORS 5
+int pins[SENSORS] = {A0, A1, A2, A3, A4};
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println("=== ДАТЧИКИ ЛИНИИ ===");
+}
+
+void loop() {
+  for (int i = 0; i &lt; SENSORS; i++) {
+    int v = analogRead(pins[i]);
+    Serial.print("Датчик ");
+    Serial.print(i);
+    Serial.print(": ");
+    Serial.println(v);
+  }
+  Serial.println("---");
+  delay(500);
+}
+    </div>
+
+    <div class="fact">
+        🔬 <strong>КАК КАЛИБРОВАТЬ:</strong> Поднеси робота к белому листу — запиши значения (например, 200–400). Поднеси к чёрной линии — запиши (например, 700–900). Порог — примерно посередине. Всё, что выше порога — «линия», ниже — «фон». У разных датчиков значения отличаются — калибруй каждый отдельно.
+    </div>
+
+    <div class="fact">
+        👁️ <strong>ЗАЧЕМ 5 ДАТЧИКОВ?</strong> Два датчика — минимум: «линия слева» или «справа». Пять датчиков дают больше информации: «линия под центром», «линия под левым краем», «перекрёсток». Это позволяет ехать плавнее и быстрее. Начинать можно с двух, но 5 — это уже серьёзно.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 4 ============== -->
+<h2>📌 ЭТАП 4 · ПЕРВЫЙ КОД — ЕДЕМ ПО ЛИНИИ</h2>
+<div class="exp">
+    <h3>🔧 Логика «если-то» · Два датчика · Повороты</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> простейший алгоритм<br>
+        <p style="margin-top: 15px;">Два датчика по бокам от линии. Если оба видят белое — едем прямо. Если левый видит чёрное — поворачиваем влево. Если правый — вправо.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 4: Простейший следователь линии
+// Два датчика: LEFT и RIGHT. Чёрное = HIGH (или наоборот)
+
+#define LEFT_SENSOR  A0
+#define RIGHT_SENSOR A4
+
+#define IN1 5
+#define IN2 6
+#define IN3 9
+#define IN4 10
+#define ENA 3
+#define ENB 11
+
+#define THRESHOLD 500   // подбери под свои датчики!
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int left  = analogRead(LEFT_SENSOR);
+  int right = analogRead(RIGHT_SENSOR);
+
+  bool leftOnLine  = left  &gt; THRESHOLD;
+  bool rightOnLine = right &gt; THRESHOLD;
+
+  Serial.print("L=");
+  Serial.print(left);
+  Serial.print(" R=");
+  Serial.println(right);
+
+  if (leftOnLine &amp;&amp; !rightOnLine) {
+    // Линия слева — поворачиваем влево
+    turnLeft(180);
+  }
+  else if (!leftOnLine &amp;&amp; rightOnLine) {
+    // Линия справа — поворачиваем вправо
+    turnRight(180);
+  }
+  else {
+    // Оба видят белое или оба чёрное — едем прямо
+    forward(200);
+  }
+}
+
+void forward(int speed) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, speed);
+  analogWrite(ENB, speed);
+}
+
+void turnLeft(int speed) {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);   // левый назад
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);    // правый вперёд
+  analogWrite(ENA, speed);
+  analogWrite(ENB, speed);
+}
+
+void turnRight(int speed) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);    // левый вперёд
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);   // правый назад
+  analogWrite(ENA, speed);
+  analogWrite(ENB, speed);
+}
+    </div>
+
+    <div class="fact">
+        🧠 <strong>ПОЧЕМУ ЭТО РАБОТАЕТ:</strong> Робот всё время «качается» вокруг линии: увидел левый датчик на линии — подрулил влево, увидел правый — вправо. Это простейший пропорциональный регулятор. Он едет медленно и дёргается, но едет!
+    </div>
+
+    <div class="fact">
+        🎯 <strong>ЕСЛИ РОБОТ ЕДЕТ ЗАДОМ НАПЕРЁД:</strong> Поменяй <code>HIGH</code> и <code>LOW</code> в <code>forward()</code> или переверни провода моторов. Это самая частая ошибка на первом запуске.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 5 ============== -->
+<h2>📌 ЭТАП 5 · PID-РЕГУЛЯТОР — ПЛАВНОЕ ДВИЖЕНИЕ</h2>
+<div class="exp">
+    <h3>🔧 Пропорциональное управление · Ошибка · Скорость</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> заменяем «качели» на плавное управление<br>
+        <p style="margin-top: 15px;">Вместо «влево/вправо» робот плавно подруливает: чем дальше линия от центра, тем сильнее поворот. Это пропорциональный регулятор (P). Добавив интеграл (I) и производную (D), получаем PID — тот же алгоритм, что в дронах и станках с ЧПУ.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 5: PID-следователь линии
+// 5 датчиков, плавное подруливание
+
+#define SENSORS 5
+int pins[SENSORS] = {A0, A1, A2, A3, A4};
+
+#define IN1 5
+#define IN2 6
+#define IN3 9
+#define IN4 10
+#define ENA 3
+#define ENB 11
+
+int threshold = 500;
+int baseSpeed = 180;   // базовая скорость
+float Kp = 0.8;        // пропорциональный коэффициент
+float Kd = 0.2;        // дифференциальный
+float Ki = 0.0;        // интегральный (пока 0)
+
+float lastError = 0;
+float integral = 0;
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+}
+
+void loop() {
+  // 1. Читаем датчики и считаем "ошибку"
+  //    -2 = линия далеко слева, +2 = далеко справа, 0 = по центру
+  int error = 0;
+  for (int i = 0; i &lt; SENSORS; i++) {
+    int v = analogRead(pins[i]);
+    if (v &gt; threshold) {
+      error += (i - 2);   // вес: -2, -1, 0, +1, +2
+    }
+  }
+
+  // 2. PID
+  integral += error;
+  float derivative = error - lastError;
+  float correction = Kp * error + Ki * integral + Kd * derivative;
+  lastError = error;
+
+  // 3. Применяем к моторам
+  int leftSpeed  = baseSpeed - correction;
+  int rightSpeed = baseSpeed + correction;
+
+  leftSpeed  = constrain(leftSpeed,  -255, 255);
+  rightSpeed = constrain(rightSpeed, -255, 255);
+
+  setMotor(IN1, IN2, ENA, leftSpeed);
+  setMotor(IN3, IN4, ENB, rightSpeed);
+
+  delay(5);
+}
+
+void setMotor(int inA, int inB, int en, int speed) {
+  if (speed &gt;= 0) {
+    digitalWrite(inA, HIGH);
+    digitalWrite(inB, LOW);
+    analogWrite(en, speed);
+  } else {
+    digitalWrite(inA, LOW);
+    digitalWrite(inB, HIGH);
+    analogWrite(en, -speed);
+  }
+}
+    </div>
+
+    <div class="fact">
+        📐 <strong>ЧТО ТАКОЕ ОШИБКА:</strong> Ошибка — это насколько линия смещена от центра. Если все датчики видят белое — ошибка 0. Если линия под левым крайним — ошибка −2. PID считает, насколько сильно и в какую сторону подрулить. <code>Kp</code> — «как сильно реагировать», <code>Kd</code> — «как гасить колебания», <code>Ki</code> — «как убирать накопленную ошибку».
+    </div>
+
+    <div class="fact">
+        🎛️ <strong>КАК НАСТРАИВАТЬ PID:</strong> Начни с <code>Kp = 0.5</code>, <code>Kd = 0</code>, <code>Ki = 0</code>. Если робот дёргается — увеличь <code>Kd</code>. Если медленно реагирует — увеличь <code>Kp</code>. Если постоянно съезжает в одну сторону — добавь <code>Ki</code> (но осторожно, он копит ошибку). Это искусство, а не формула.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 6 ============== -->
+<h2>📌 ЭТАП 6 · КАЛИБРОВКА И ОТЛАДКА</h2>
+<div class="exp">
+    <h3>🔧 Пороги · Скорость · Трасса</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> настраиваем под свою трассу<br>
+        <p style="margin-top: 15px;">Один и тот же робот на разных трассах едет по-разному. Гладкий пол, шершавый коврик, яркое солнце, тень — всё влияет на датчики. Калибровка — это подгонка порогов и коэффициентов под конкретные условия.</p>
+    </div>
+
+    <div class="code-block">
+ПРОЦЕДУРА "КАЛИБРОВКА"
+
+1. Поставь робота на белый лист
+   Запиши значения всех датчиков (A0–A4)
+   → это "белое"
+
+2. Поставь робота на чёрную линию
+   Запиши значения всех датчиков
+   → это "чёрное"
+
+3. Порог = (белое + чёрное) / 2
+   Для каждого датчика — свой порог!
+
+4. Запусти робота на прямой
+   • Если дёргается — увеличь Kd
+   • Если медленно — увеличь Kp
+   • Если съезжает — проверь пороги
+
+5. Запусти на поворотах
+   • Если не вписывается — уменьши baseSpeed
+   • Если проскакивает — увеличь Kp
+
+6. Запусти на перекрёстке
+   • Если теряет линию — добавь логику
+     "все датчики чёрные → едем прямо"
+    </div>
+
+    <div class="fact">
+        🌞 <strong>ПОЧЕМУ НА СОЛНЦЕ ХУЖЕ?</strong> Инфракрасные датчики чувствительны к внешнему свету. Солнце — мощный источник ИК, он «забивает» датчик. На улице робот может не видеть линию. Решения: экранировать датчики от солнца, использовать модуляцию (датчик мигает с частотой, а приёмник ловит только её), или ездить в помещении.
+    </div>
+
+    <div class="fact">
+        🧪 <strong>СОВЕТ:</strong> Всегда имей запасной набор коэффициентов. Если робот перестал ехать после изменения трассы — вернись к предыдущим настройкам. Веди дневник: «Kp=0.8, Kd=0.2 — едет по коврику; Kp=0.6, Kd=0.3 — по линолеуму». Это реальная инженерная практика.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 7 ============== -->
+<h2>📌 ЭТАП 7 · ТРАССА И СОРЕВНОВАНИЯ</h2>
+<div class="exp">
+    <h3>🔧 Кольцо · Восьмёрка · Перекрёстки · Время</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> строим трассу и соревнуемся<br>
+        <p style="margin-top: 15px;">Трасса — это чёрная изолента на белом листе. Начни с простого кольца, потом добавь повороты, перекрёстки, «восьмёрку». Цель — проехать круг быстрее всех и не сойти с линии.</p>
+    </div>
+
+    <div class="code-block">
+ИДЕИ ДЛЯ ТРАСС
+
+УРОВЕНЬ 1: КОЛЬЦО
+  • Прямоугольник 60×40 см из изоленты
+  • Ширина линии — 2 см
+  • Робот должен проехать 3 круга
+
+УРОВЕНЬ 2: ВОСЬМЁРКА
+  • Два кольца, пересекающихся в центре
+  • Перекрёсток — самое сложное место
+  • Нужна логика "все датчики чёрные"
+
+УРОВЕНЬ 3: ЛАБИРИНТ
+  • Прямые, повороты 90°, тупики
+  • Нужно запоминать путь (или ехать по правилу "правой руки")
+
+УРОВЕНЬ 4: ГОНКА
+  • Две трассы рядом, два робота
+  • Кто быстрее проедет — тот победил
+  • Можно добавить препятствия
+
+ПРАВИЛА СОРЕВНОВАНИЙ:
+  ✓ Робот стартует по команде
+  ✓ Нельзя касаться робота во время заезда
+  ✓ Нельзя сходить с линии (штраф)
+  ✓ Время — по секундомеру
+    </div>
+
+    <div class="fact">
+        🏁 <strong>ПОЧЕМУ СОРЕВНОВАНИЯ ПОЛЕЗНЫ:</strong> На трассе выясняется, что «работает на столе» и «работает на трассе» — разные вещи. Робот, который ездил по прямой, застревает на повороте. Это учит отладке, терпению и инженерному мышлению. Настоящие робототехники учатся именно на соревнованиях.
+    </div>
+
+    <div class="fact">
+        🏆 <strong>МИРОВЫЕ СОРЕВНОВАНИЯ:</strong> Line follower — это целый спорт. Проводятся чемпионаты RoboCup, All-Japan Micromouse Contest (робот ищет выход из лабиринта), а также локальные соревнования в школах и кружках. Лучшие роботы проезжают трассу за секунды, используя PID, адаптивные алгоритмы и даже нейросети.
+    </div>
+</div>
+
+<!-- ============== ТАБЛИЦА КОМПОНЕНТОВ ============== -->
+<h2>📋 ШПАРГАЛКА: ЧТО КУДА</h2>
+<div class="exp">
+    <table>
+        <tr><th>Компонент</th><th>Куда подключать</th><th>Важно!</th></tr>
+        <tr><td>⚙️ L298N IN1–IN4</td><td>D5, D6, D9, D10</td><td>Направление моторов</td></tr>
+        <tr><td>⚙️ L298N ENA/ENB</td><td>D3, D11 (PWM)</td><td>Скорость моторов</td></tr>
+        <tr><td>👁️ Датчики TCRT5000</td><td>A0–A4</td><td>5 датчиков для PID</td></tr>
+        <tr><td>🔋 Питание моторов</td><td>7–12 В на L298N</td><td>Отдельная батарея!</td></tr>
+        <tr><td>🔌 Питание Arduino</td><td>USB или 5 В</td><td>Общий GND с L298N</td></tr>
+        <tr><td>📏 Датчики линии</td><td>5–10 мм от пола</td><td>Смотрят вниз</td></tr>
+    </table>
+</div>
+
+<!-- ============== 5 ФАКТОВ ============== -->
+<h2>🧠 5 ФАКТОВ О РОБОТАХ-СЛЕДОВАТЕЛЯХ</h2>
+<div class="exp">
+    <div class="fact">1️⃣ <strong>Первые роботы-следователи появились в 1950-х.</strong> «Tortoise» Уильяма Грея Уолтера ездил по свету и находил «нору» — это была одна из первых автономных машин.</div>
+    <div class="fact">2️⃣ <strong>PID придумали в 1922 году.</strong> Николай Минорский, инженер флота США, описал пропорционально-интегрально-дифференциальный регулятор для управления кораблём. Сейчас PID — в дронах, станках, термостатах и роботах.</div>
+    <div class="fact">3️⃣ <strong>Скорость света важнее скорости робота.</strong> Датчики линии работают на отражении ИК. Если робот едет слишком быстро, датчик не успевает «увидеть» линию. Поэтому быстрые роботы используют больше датчиков и более высокую частоту опроса.</div>
+    <div class="fact">4️⃣ <strong>Line follower — это спорт.</strong> На чемпионатах роботы проезжают сложные трассы за секунды. Есть категории «Professional», «Amateur», «Micro» — с ограничениями по размеру и цене.</div>
+    <div class="fact">5️⃣ <strong>Тот же алгоритм — в пылесосах.</strong> Роботы-пылесосы (Roomba, Xiaomi) используют похожие датчики и PID для движения вдоль стен и по периметру комнаты. Только датчиков у них больше, и алгоритмы сложнее.</div>
+</div>
+
+<!-- ============== ЗАДАЧИ ============== -->
+<h2>📌 ЗАДАНИЯ ДЛЯ ЮНЫХ ИНЖЕНЕРОВ</h2>
+<div class="exp">
+    <div style="background: #f1f8e9; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <strong style="font-size: 1.2em;">🔹 Уровень 1 (для начинающих)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Собери робота с двумя датчиками и простым «если-то»</li>
+            <li>Прокалибруй пороги для своей трассы</li>
+            <li>Проедь кольцо из изоленты 3 раза подряд</li>
+        </ul>
+    </div>
+
+    <div style="background: #fff3e0; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <strong style="font-size: 1.2em;">🔸 Уровень 2 (для смелых)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Добавь 3 датчика и пропорциональное управление (P)</li>
+            <li>Настрой PID так, чтобы робот ехал плавно и быстро</li>
+            <li>Сделай «восьмёрку» с перекрёстком и логикой «все чёрные — прямо»</li>
+        </ul>
+    </div>
+
+    <div style="background: #c8e6c9; padding: 20px; border-radius: 12px;">
+        <strong style="font-size: 1.2em;">🔹 Уровень 3 (для будущих инженеров)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Добавь энкодеры на колёса и считай пройденное расстояние</li>
+            <li>Сделай лабиринт с запоминанием пути (алгоритм «правой руки»)</li>
+            <li>Участвуй в соревнованиях или устрой гонку с друзьями</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ============== ПРИМЕНЕНИЯ ============== -->
+<h2>🏭 ГДЕ ЭТО ВСТРЕЧАЕТСЯ В ЖИЗНИ</h2>
+<div class="exp">
+    <div class="grid">
+        <div class="card"><strong>🏭 Складские роботы</strong><br>Ездят по разметке на полу, везут товары</div>
+        <div class="card"><strong>🚗 Автопилоты</strong><br>Держат полосу по разметке (lane keeping)</div>
+        <div class="card"><strong>🧹 Роботы-пылесосы</strong><br>Едут вдоль стен и по периметру</div>
+        <div class="card"><strong>🏥 Больничные роботы</strong><br>Развозят лекарства по коридорам</div>
+        <div class="card"><strong>🚜 Сельхозтехника</strong><br>Культиваторы идут по борозде</div>
+        <div class="card"><strong>🎓 Образование</strong><br>Line follower — первая задача в робототехнике</div>
+    </div>
+</div>
+
+<!-- ============== ЗАКЛЮЧЕНИЕ ============== -->
+<div style="background: linear-gradient(145deg, #263238, #0f161a); color: white; padding: 40px; border-radius: 16px; margin-top: 50px;">
+    <h2 style="background: none; color: #aeea00; border: none; padding: 0; margin-top: 0; display: block;">📌 ВЫВОДЫ</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Что вы освоили:</p>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li style="margin-bottom: 12px;">✓ Сборка шасси и крепление моторов</li>
+                <li style="margin-bottom: 12px;">✓ Драйвер L298N и управление моторами</li>
+                <li style="margin-bottom: 12px;">✓ Датчики TCRT5000 и калибровка</li>
+                <li style="margin-bottom: 12px;">✓ Простейший «если-то» алгоритм</li>
+                <li style="margin-bottom: 12px;">✓ PID-регулятор и настройка коэффициентов</li>
+                <li style="margin-bottom: 12px;">✓ Отладка на трассе</li>
+                <li style="margin-bottom: 12px;">✓ Соревнования и правила</li>
+            </ul>
+        </div>
+        <div>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Куда двигаться дальше:</p>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li style="margin-bottom: 12px;">➡ Энкодеры и одометрия</li>
+                <li style="margin-bottom: 12px;">➡ Лабиринт и алгоритмы поиска пути</li>
+                <li style="margin-bottom: 12px;">➡ Компьютерное зрение (OpenMV, ESP32-CAM)</li>
+                <li style="margin-bottom: 12px;">➡ Робот-сумо и другие соревнования</li>
+            </ul>
+        </div>
+    </div>
+    
+</div>
+
+</body>
+</html>
